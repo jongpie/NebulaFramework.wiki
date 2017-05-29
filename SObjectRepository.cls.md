@@ -24,6 +24,7 @@ public with sharing class CaseRepository extends SObjectRepository {
          // When a field set is provided, only the fields in the field set are included in your queries
          super(Schema.Case.SObjectType, myFieldSet));
     }
+
 }
 ```
 
