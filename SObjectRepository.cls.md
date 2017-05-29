@@ -2,6 +2,7 @@ SObjectRepository.cls is one of the core classes of the Nebula framework. This c
 * All DML actions for a given SObject type, like insert, update & delete
 * All queries for a given SObject type, with the ability to dynamically generate queries and several predefined queries
 
+## Only SObject Type Provided
 The most basic implementation can be done with 5-10 lines of code
 ```
 public with sharing class CaseRepository extends SObjectRepository {
@@ -16,7 +17,7 @@ public with sharing class CaseRepository extends SObjectRepository {
 
 Your new class, CaseRepository.cls, automatically inherits all of the methods in ISObjectRepository.cls and IDML.cls. It also leverages IQueryBuilder methods to dynamically generate queries. Using the super constructor shown above, the framework will automatically include all case fields in every query. If you want to specify the desired fields, you can use either a field set or list of SObject fields.
 
-Field Set
+## SObject Type & Field Set Provided
 ```
 public with sharing class CaseRepository extends SObjectRepository {
 
@@ -28,7 +29,7 @@ public with sharing class CaseRepository extends SObjectRepository {
 }
 ```
 
-List of SObject fields
+## SObject Type & List of SObject Fields Provided
 ```
 public with sharing class CaseRepository extends SObjectRepository {
 
