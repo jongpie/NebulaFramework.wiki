@@ -33,7 +33,7 @@ public with sharing class AccountRepository extends SObjectRepository {
 
 ***
 
-## 2.Parent Filter: Create a Method to Return Accounts Owned by Inactive Users
+## 2. Parent Filter: Create a Method to Return Accounts Owned by Inactive Users
 Scenario: You have an account repository (AccountRepository.cls) and you want to create a method that returns accounts that are owned by inactive users. In SOQL, it would be 
 ```
 SELECT Id FROM Account 
@@ -69,7 +69,7 @@ public with sharing class AccountRepository extends SObjectRepository {
 
 ***
 
-## 3.Grandparent Filter: Create a Method to Return Accounts Owned by Inactive Users
+## 3. Grandparent Filter: Create a Method to Return Accounts Owned by Inactive Users
 Scenario: You have an account repository (AccountRepository.cls) and you want to create a method that returns accounts owned by users with a certain profile called 'MyCustomProfile'. In SOQL, it would be 
 ```
 SELECT Id FROM Account 
