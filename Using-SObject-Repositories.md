@@ -13,6 +13,7 @@ public with sharing class CaseRepository extends SObjectRepository {
     public LeadRepository() {
         super(Schema.Lead.SObjectType);
         // Filters in the constructor are applied to all methods in the class
+        // This filter means that only leads that have not been converted will be included
         this.Query.filterBy(new QueryFilter(Schema.Lead.IsConverted, QueryOperator.EQUALS, false));
     }
 
