@@ -53,14 +53,9 @@ public with sharing class AccountRepository extends SObjectRepository {
     }
 
     public List<Account> getAccountsWithInactiveOwners() {
-        // Nebula uses your provided list of fields to build the relationships between the objects
-        List<Schema.SObjectField> grandparentFields = new List<Schema.SObjectField>{
-            Schema.Account.OwnerId, Schema.User.ProfileId
-        };
-
         return (List<Account>)this.Query
             // Only include accounts owned by users with a certain profile
-            .filterBy(new QueryFilter(grandparentFields, Schema.Profile.Name, QueryOperator.EQUALS, 'MyCustomProfile'))
+            .filterBy(new QueryFilter(Schema.Account.OwnerId, Schema.User.IsActive, QueryOperator.EQUALS, false))
             .getQueryResults();
     }
 
