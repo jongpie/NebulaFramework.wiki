@@ -2,11 +2,14 @@ SObjectRepository.cls is one of the core classes of the Nebula framework. This c
 * All DML actions for a given SObject type, like insert, update & delete
 * All queries for a given SObject type, with the ability to dynamically generate queries and several predefined queries
 
-This provides several benefits
-1. Queries, query filters, etc can be dynamically generated
-2. Fields can be added & removed declaratively to queries when using field sets
-3. All fields on an object can be automatically added to your queries, removing the need to constantly update queries when new fields are added to your SObject. Note: this feature can cause performance issues can occur with large objects, so use carefully.
-4. Filter conditions can be easily added to all queries within a repo class by adding filters to your constructor. For example, you can filter out all converted leads for all queries like this
+>**Note:** Typically, there will be 1 class to extend SObjectRepository for each SObject used in your system. For example, if you use the lead object, you will have LeadRepository.cls. Case object is handled by creating CaseRepository.cls, etc. In some more complex systems, having multiple repositories per SObject can also be used.
+
+Using SObject repositories provides several benefits
+1. DML actions can be easily altered for your entire codebase
+2. Queries, query filters, etc can be dynamically generated
+3. Fields can be added & removed declaratively to queries when using field sets
+4. All fields on an object can be automatically added to your queries, removing the need to constantly update queries when new fields are added to your SObject. Note: this feature can cause performance issues can occur with large objects, so use carefully.
+5. Filter conditions can be easily added to all queries within a repo class by adding filters to your constructor. For example, you can filter out all converted leads for all queries like this
 ```
 public with sharing class CaseRepository extends SObjectRepository {
     
@@ -61,7 +64,7 @@ public with sharing class CaseRepository extends SObjectRepository {
 ## Additional Settings
 The custome setting Nebula Repository Settings (NebulaRepositorySettings__c) can be used to further control the behavior of the class SObjectRepository.cls. 
 
-> Nebula's custom settings can be accessed programatically through the class NebulaSettings.
+>**Note:** Nebula's custom settings can be accessed programatically through the class NebulaSettings.
 
 1. Include Common Fields (API Name: IncludeCommonFields__c). If enabled, the following fields are auto-added to your queries if they exist on the SObject. You do not need to add these fields to your field set or list of SObject fields when this option is enabled. This feature can be used with all 3 super constructor's for SObjectRepository.cls
     * Id
